@@ -1,0 +1,30 @@
+connecting a rag sysytem with api ; fastapi
+learning how api works with system .
+
+Docker: packaging your app so it runs anywhere
+
+Your RAG app works on your laptop, but on a server it may hit the same kind of mismatch as your torch error: a different Python version, a missing library, a different OS. Docker solves this by packaging the app together with everything it needs.
+
+An image is the packaged recipe: your code, Python, and all the libraries, frozen together.
+A container is a running copy of that image. You can start many containers from one image, like many dishes from one recipe.
+
+from fastapi import FastAPI
+app = FastAPI()
+
+@app.get("/ask")
+def ask(question:str):
+    # in  a real system: retrieve chunks, buuild the prompt ,call the LLM.
+    answer = ("refund take 5 business days ")
+    return {"question":question ,"answer":answer}
+
+
+FROM python:3.12-slim              # start from a ready-made Python
+
+WORKDIR /app                       # work inside the /app folder
+
+COPY requirements.txt .            # copy the list of libraries first
+RUN pip install -r requirements.txt
+
+COPY . .                           # then copy your code
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
