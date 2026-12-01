@@ -1,0 +1,19 @@
+Secrets, cloud and monitoring
+
+Secrets. Real apps use keys and passwords: an OpenAI key, a database password. Never write them in your code, because the code goes to GitHub and anyone can read it.
+Keep them in environment variables instead:
+
+import os
+api_key = os.environ["OPENAI_API_KEY"]    # read from the machine, not the code
+
+Locally you put them in a .env file and add .env to .gitignore, so Git never uploads it. In the cloud you set them in the platform's dashboard.
+ With Docker, you pass them at run time:
+docker run -e OPENAI_API_KEY=... my-rag-app.
+
+Cloud deployment. The cloud means renting someone else's always-on computer. For a first project, platforms like Render, Railway or Fly.io take your GitHub repo or Docker image and give you a public URL. AWS, Google Cloud and Azure offer the same thing with more control and more complexity. The flow is the same everywhere: push your code, the platform builds the image, and it runs your container.
+
+Monitoring. Once the app is live, you need to know what it's doing. For an AI app, track these:
+
+Errors and latency: how often requests fail and how long they take.
+Cost: tokens used per request, since LLM calls are billed per token.
+Quality: log each question, the retrieved chunks and the answer, so you can find bad answers and add them to your test set, the evaluation idea from earlier.
