@@ -1,0 +1,29 @@
+today i am starting to build a rag model .
+
+
+i am converting my grand father's book that he has written in 2004 to a RAG model which my family and relatives can use 
+no one in my family has read this book completely on one even has the idea what my grandfather has writeen in that.
+
+i am solving that problem 
+
+the book is so lenghty it has 380 pages it will take a lot of time and efforts for me to convert that data digitally but
+i am still gonna do it .
+
+process :
+
+take clear picture of all the pages ,so that each and every word is clear and readable.
+do the OCR (optical character recognition).
+convert that text into chunks with overlapping.
+convert those chunks into vector embeddings.
+
+once this is finished then we can make our own RAG model ,
+import any free llm model that can process and understand URDU.
+do the testing .
+do a proper evaluation .
+
+and yes PSORA.ai is ready.
+
+it looks simple  but---- lets see what happens in our journey .
+i will be journaling everything.  
+
+                              EVERYDAY A LITTLE PROGRESS IS ALL IT TAKES .
